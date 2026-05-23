@@ -1,0 +1,29 @@
+[project]
+name = "slack-gemini-bot"
+version = "0.1.0"
+description = "Slack bot that enhances issues via Gemini CLI and posts them to GitHub"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "slack-bolt>=1.21.0",
+    "slack-sdk>=3.34.0",
+    "PyGithub>=2.5.0",
+    "python-dotenv>=1.0.0",
+    "groq>=0.11.0",
+    "google-genai>=2.6.0",
+]
+
+[project.scripts]
+slack-gemini-bot = "slack_gemini_bot.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/slack_gemini_bot"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
